@@ -9,10 +9,11 @@ import { site } from "@/lib/site";
 
 /* ---------------- Boutons ---------------- */
 
-export function CallButton({ className = "", label = "Appeler maintenant" }: { className?: string; label?: string }) {
+export function CallButton({ className = "", label = "Appeler maintenant", where = "call_cta" }: { className?: string; label?: string; where?: string }) {
   return (
     <a
       href={site.phoneHref}
+      data-call-where={where}
       className={`inline-flex items-center justify-center gap-2 bg-brand-500 px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-600 ${className}`}
     >
       <PhoneIcon />
@@ -21,10 +22,10 @@ export function CallButton({ className = "", label = "Appeler maintenant" }: { c
   );
 }
 
-export function QuoteButton({ className = "", label = "Devis gratuit" }: { className?: string; label?: string }) {
+export function QuoteButton({ className = "", label = "Devis gratuit", href = "/devis-gratuit" }: { className?: string; label?: string; href?: string }) {
   return (
     <Link
-      href="/devis-gratuit"
+      href={href}
       className={`inline-flex items-center justify-center gap-2 border-2 border-brand-300 px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-brand-300 transition-colors hover:bg-brand-300 hover:text-ink-950 ${className}`}
     >
       <FileIcon />
@@ -33,11 +34,11 @@ export function QuoteButton({ className = "", label = "Devis gratuit" }: { class
   );
 }
 
-export function CtaPair({ className = "" }: { className?: string }) {
+export function CtaPair({ className = "", quoteHref, where }: { className?: string; quoteHref?: string; where?: string }) {
   return (
     <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
-      <CallButton />
-      <QuoteButton />
+      <CallButton where={where} />
+      <QuoteButton href={quoteHref} />
     </div>
   );
 }

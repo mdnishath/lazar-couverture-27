@@ -3,11 +3,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 
 import { site } from "@/lib/site";
-import { services } from "@/content/services";
-import { villes } from "@/content/villes";
 import { BreadcrumbSchema, ListeSchema } from "@/components/schema/LocalBusiness";
 import { Section, Eyebrow, Lead, Breadcrumb, CheckIcon, PhoneIcon, RatingBadge } from "@/components/ui";
-import { Formulaire } from "@/components/Formulaire";
+import { LeadForm } from "@/components/LeadForm";
 
 export const metadata: Metadata = pageMeta({
   title: "Devis couvreur gratuit aux Andelys et dans l'Eure",
@@ -34,7 +32,7 @@ export default function DevisPage() {
       <Breadcrumb trail={trail} />
 
       <Section className="pt-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-x-12 lg:gap-y-0">
           <div>
             <Eyebrow>Sans engagement</Eyebrow>
             <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
@@ -44,8 +42,15 @@ export default function DevisPage() {
               Quatre champs, pas davantage. Nous vous rappelons sous 24 heures ouvrées pour convenir d&apos;un
               passage.
             </Lead>
+          </div>
 
-            <ul className="mt-8 space-y-3">
+          <div className="border border-ink-700 bg-ink-900 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            <h2 className="sr-only">Formulaire de demande de devis</h2>
+            <LeadForm title="Votre demande de devis" />
+          </div>
+
+          <div>
+            <ul className="mt-0 space-y-3 lg:mt-8">
               {[
                 "Déplacement et diagnostic gratuits",
                 "Devis détaillé poste par poste",
@@ -63,6 +68,7 @@ export default function DevisPage() {
               <p className="font-display text-xl font-bold uppercase">Vous préférez appeler ?</p>
               <a
                 href={site.phoneHref}
+                data-call-where="call_devis_page"
                 className="mt-3 inline-flex items-center gap-2 font-mono text-2xl font-semibold text-brand-300 hover:text-brand-200"
               >
                 <PhoneIcon className="h-6 w-6" />
@@ -72,10 +78,6 @@ export default function DevisPage() {
             </div>
 
             <RatingBadge className="mt-8" />
-          </div>
-
-          <div className="border border-ink-700 bg-ink-900 p-6 sm:p-8">
-            <Formulaire variant="devis" services={services.map((s) => s.name)} villes={villes.map((v) => v.nom)} />
           </div>
         </div>
       </Section>

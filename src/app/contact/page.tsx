@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { BreadcrumbSchema, ListeSchema } from "@/components/schema/LocalBusiness";
 import { Section, Eyebrow, Lead, Breadcrumb, PhoneIcon, FileIcon, RatingBadge, CheckIcon } from "@/components/ui";
-import { Formulaire } from "@/components/Formulaire";
+import { LeadForm } from "@/components/LeadForm";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact — Couvreur aux Andelys (27700) | Lazar Couverture 27",
@@ -39,8 +39,8 @@ export default function ContactPage() {
         </h1>
         <Lead>
           Le plus simple reste le téléphone : nous répondons pendant les heures de chantier et rappelons dans
-          la journée si nous sommes sur un toit. Pour une question écrite, le formulaire ci-dessous arrive
-          directement dans notre boîte mail.
+          la journée si nous sommes sur un toit. Pour une demande écrite, le formulaire ci-dessous nous la
+          transmet avec votre numéro, pour que nous puissions vous rappeler.
         </Lead>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
@@ -52,6 +52,7 @@ export default function ContactPage() {
               </h2>
               <a
                 href={site.phoneHref}
+                data-call-where="call_contact_page"
                 className="mt-3 inline-flex items-center gap-3 font-mono text-2xl font-semibold text-brand-300 transition-colors hover:text-brand-200"
               >
                 <PhoneIcon className="h-6 w-6" />
@@ -91,8 +92,8 @@ export default function ContactPage() {
             <div className="mt-8 border-l-4 border-brand-500 bg-ink-900 p-6">
               <h2 className="font-display text-xl font-bold uppercase">Vous voulez un devis ?</h2>
               <p className="mt-2 leading-relaxed text-ink-300">
-                Passez plutôt par le formulaire de devis : il nous demande la commune et la nature des
-                travaux, ce qui nous permet de vous rappeler avec les bonnes questions.
+                La page devis détaille ce qui se passe après votre demande : passage sur place, diagnostic,
+                puis devis écrit poste par poste.
               </p>
               <Link
                 href="/devis-gratuit"
@@ -120,8 +121,9 @@ export default function ContactPage() {
           </div>
 
           {/* ---------- Formulaire ---------- */}
-          <div className="border border-ink-700 bg-ink-900 p-6 sm:p-8">
-            <Formulaire variant="contact" />
+          <div className="order-first border border-ink-700 bg-ink-900 lg:order-none lg:self-start">
+            <h2 className="sr-only">Formulaire de contact</h2>
+            <LeadForm title="Écrivez-nous" />
           </div>
         </div>
       </Section>

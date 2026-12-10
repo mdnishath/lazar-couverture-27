@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCallBar } from "@/components/StickyCallBar";
 import { OrganizationSchema } from "@/components/schema/LocalBusiness";
+import { LeadScript } from "@/components/LeadForm";
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
@@ -62,7 +63,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr-FR" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body className="min-h-screen antialiased">
+      {/* data-call-trade : métier transmis au CRM avec chaque clic sur un numéro (suivi des appels). */}
+      <body className="min-h-screen antialiased" data-call-trade="couvreur">
+        <link rel="preconnect" href="https://mdnishath.com" />
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white"
@@ -80,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <StickyCallBar />
+        <LeadScript />
       </body>
     </html>
   );

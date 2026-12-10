@@ -26,6 +26,7 @@ import {
   ArrowIcon,
   StarIcon,
 } from "@/components/ui";
+import { CtaForm } from "@/components/CtaForm";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -84,7 +85,7 @@ export default async function ServicePage({ params }: Props) {
               {s.h1}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-300">{s.lead}</p>
-            <CtaPair className="mt-8" />
+            <CtaPair className="mt-8" quoteHref="#devis" />
             <RatingBadge className="mt-7" />
           </div>
           {/* Même traitement que l'accueil : format haut et cadre orange
@@ -230,12 +231,13 @@ export default async function ServicePage({ params }: Props) {
               <div className="mt-5 flex flex-col gap-3">
                 <a
                   href={site.phoneHref}
+                  data-call-where="call_service"
                   className="bg-brand-500 px-5 py-3 text-center font-display text-lg font-bold uppercase text-white transition-colors hover:bg-brand-400"
                 >
                   {site.phone}
                 </a>
                 <Link
-                  href="/devis-gratuit"
+                  href="#devis"
                   className="border-2 border-brand-300 px-5 py-3 text-center font-display text-lg font-bold uppercase text-brand-300 transition-colors hover:bg-brand-300 hover:text-ink-950"
                 >
                   Demander un devis
@@ -277,16 +279,12 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       {/* CTA */}
-      <Section className="border-t border-ink-800 bg-ink-900">
-        <div className="text-center">
-          <SectionTitle>{s.name} : parlons-en</SectionTitle>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-ink-300">
-            Nous nous déplaçons aux Andelys et dans toute l&apos;Eure pour établir un diagnostic et un devis
-            gratuits.
-          </p>
-          <CtaPair className="mt-8 justify-center" />
-        </div>
-      </Section>
+      <CtaForm
+        title={<>{s.name} : parlons-en</>}
+        text="Nous nous déplaçons aux Andelys et dans toute l'Eure pour établir un diagnostic et un devis gratuits."
+        service={s.slug}
+        where="call_service_cta"
+      />
     </>
   );
 }

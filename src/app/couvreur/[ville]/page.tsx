@@ -11,7 +11,6 @@ import { combosParVille } from "@/content/combos";
 import { FaqSchema, BreadcrumbSchema, VilleSchema } from "@/components/schema/LocalBusiness";
 import {
   Section,
-  SectionTitle,
   Eyebrow,
   CtaPair,
   RatingBadge,
@@ -21,6 +20,7 @@ import {
   CheckIcon,
   ArrowIcon,
 } from "@/components/ui";
+import { CtaForm } from "@/components/CtaForm";
 
 type Props = { params: Promise<{ ville: string }> };
 
@@ -106,7 +106,7 @@ export default async function VillePage({ params }: Props) {
               Couvreur {v.nomAvec}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-300">{v.intro}</p>
-            <CtaPair className="mt-8" />
+            <CtaPair className="mt-8" quoteHref="#devis" />
             <RatingBadge className="mt-7" />
           </div>
           <PhotoBlock
@@ -244,12 +244,13 @@ export default async function VillePage({ params }: Props) {
               <div className="mt-5 flex flex-col gap-3">
                 <a
                   href={site.phoneHref}
+                  data-call-where="call_city"
                   className="bg-brand-500 px-5 py-3 text-center font-display text-lg font-bold uppercase text-white transition-colors hover:bg-brand-400"
                 >
                   {site.phone}
                 </a>
                 <Link
-                  href="/devis-gratuit"
+                  href="#devis"
                   className="border-2 border-brand-300 px-5 py-3 text-center font-display text-lg font-bold uppercase text-brand-300 transition-colors hover:bg-brand-300 hover:text-ink-950"
                 >
                   Devis gratuit
@@ -260,15 +261,13 @@ export default async function VillePage({ params }: Props) {
         </div>
       </Section>
 
-      <Section className="border-t border-ink-800 bg-ink-900">
-        <div className="text-center">
-          <SectionTitle>Un couvreur {v.nomAvec} ?</SectionTitle>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-ink-300">
-            Diagnostic sur place, devis détaillé, sans engagement.
-          </p>
-          <CtaPair className="mt-8 justify-center" />
-        </div>
-      </Section>
+      <CtaForm
+        title={<>Un couvreur {v.nomAvec} ?</>}
+        text="Diagnostic sur place, devis détaillé, sans engagement. Décrivez ce que vous avez constaté, nous vous rappelons."
+        city={v.nom}
+        zip={v.cp}
+        where="call_city_cta"
+      />
     </>
   );
 }

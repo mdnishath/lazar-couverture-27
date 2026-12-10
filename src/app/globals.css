@@ -95,3 +95,59 @@ h4 {
     );
   position: relative;
 }
+
+/* ---------- Formulaire de devis (widget du Leads CRM) ----------
+   Place réservée à la hauteur mesurée du widget (pas de saut de mise en page
+   pendant son chargement), relâchée au bout de 4 s pour que l'écran de
+   remerciement, plus court, ne laisse pas de vide. */
+.lf-slot {
+  position: relative;
+  min-height: 636px;
+  animation: lf-hold 0s 4s forwards;
+}
+@keyframes lf-hold {
+  to {
+    min-height: 0;
+  }
+}
+.lf-slot > div:not(.lf-fallback) {
+  --lf-bg: var(--color-ink-900);
+  --lf-soft: var(--color-ink-800);
+  --lf-line: var(--color-ink-600);
+  --lf-muted: var(--color-ink-300);
+  --lf-ink: var(--color-ink-50);
+  --lf-err: #f9a66c;
+  --lf-r: 0px;
+  --lf-display: var(--font-display);
+  font-family: var(--font-sans);
+}
+/* Secours : visible seulement si le widget n'a rien affiché au bout de 6 s. */
+.lf-fallback {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 28px;
+  border: 1px solid var(--color-ink-700);
+  background: var(--color-ink-900);
+  opacity: 0;
+  visibility: hidden;
+  animation: lf-show 0s 6s forwards;
+}
+.lf-slot:has(> div:not(.lf-fallback)) > .lf-fallback {
+  display: none;
+}
+@keyframes lf-show {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+/* Hauteur mesurée de la carte habillée : 636 px sous 560 px de large (le texte d'exemple passe
+   sur trois lignes), 601 à 619 px au-delà. */
+@media (min-width: 560px) {
+  .lf-slot {
+    min-height: 619px;
+  }
+}

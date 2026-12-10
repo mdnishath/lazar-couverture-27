@@ -89,6 +89,7 @@ export function Footer() {
               <p>
                 <a
                   href={site.phoneHref}
+                  data-call-where="call_footer"
                   className="inline-flex items-center gap-2 font-mono font-semibold text-brand-300 hover:text-brand-200"
                 >
                   <PhoneIcon className="h-4 w-4" />

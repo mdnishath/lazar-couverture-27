@@ -8,7 +8,8 @@ import { site } from "@/lib/site";
 import { services, p1Services, groupesResolus } from "@/content/services";
 import { villes } from "@/content/villes";
 import { avisAccueil } from "@/content/avis";
-import { photoHero, galerie, photoBande, photoPourService } from "@/content/photos";
+import { galerie, photoBande, photoPourService } from "@/content/photos";
+import { LeadForm } from "@/components/LeadForm";
 import { intro, contexteLocal, demarche, prix, atouts, faq as faqAccueil } from "@/content/accueil";
 import { LocalBusinessSchema, FaqSchema } from "@/components/schema/LocalBusiness";
 import {
@@ -26,8 +27,8 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = pageMeta({
-  title: "Couvreur aux Andelys (27700) — Couvreur zingueur Eure",
-  description: "Couvreur zingueur aux Andelys (27700) : rénovation de toiture, fuite, démoussage, zinguerie, gouttières. Devis gratuit, 5,0★ sur 48 avis.",
+  title: "Couvreur Les Andelys (27700) et Eure | Lazar Couverture 27",
+  description: "Couvreur zingueur aux Andelys (27700) et dans l'Eure : réparation et rénovation de toiture, fuite, démoussage, zinguerie. Devis gratuit, noté 5,0 sur Google.",
   path: "/",
 });
 
@@ -48,7 +49,7 @@ export default function Home() {
         />
 
         <div className="relative mx-auto w-full max-w-[1440px] px-5 py-16 sm:py-20 lg:px-10 lg:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             {/* — Colonne texte — */}
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300">
@@ -68,9 +69,9 @@ export default function Home() {
                 gratuits.
               </p>
               <RatingBadge className="mt-7" />
-              <CtaPair className="mt-9" />
+              <CtaPair className="mt-9" quoteHref="#devis" where="call_hero" />
               <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-300">
-                {["Devis gratuit sous 24 h", "Ardoise et tuile", "Artisan local"].map((t) => (
+                {["Devis gratuit", "Ardoise et tuile", "Basés aux Andelys"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <CheckIcon className="h-4 w-4 text-brand-400" />
                     {t}
@@ -80,25 +81,20 @@ export default function Home() {
             </div>
 
             {/*
-              — Visuel —
-              Une seule photo. Le cadre orange décalé derrière elle donne la
-              profondeur sans ajouter d'image : c'est le seul ornement du bloc.
+              — Formulaire de devis —
+              À la place de la photo : la demande se fait sans quitter l'accueil.
+              Le cadre orange décalé reste le seul ornement du bloc. Sur mobile,
+              il vient juste après le titre et les boutons.
             */}
             <div className="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:ml-auto">
               <div
-                className="pointer-events-none absolute -bottom-5 -right-5 h-full w-full border border-brand-500/45"
+                className="pointer-events-none absolute -bottom-5 -right-5 hidden h-full w-full border border-brand-500/45 sm:block"
                 aria-hidden="true"
               />
-              <figure className="relative aspect-[4/5] overflow-hidden shadow-[0_40px_70px_-25px_rgba(0,0,0,0.85)]">
-                <Image
-                  src={photoHero.src}
-                  alt={photoHero.alt}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 42vw, (min-width: 640px) 60vw, 100vw"
-                  className="object-cover"
-                />
-              </figure>
+              <div className="relative border border-ink-700 bg-ink-900 shadow-[0_40px_70px_-25px_rgba(0,0,0,0.85)]">
+                <h2 className="sr-only">Demande de devis gratuit</h2>
+                <LeadForm title="Votre devis gratuit" />
+              </div>
             </div>
           </div>
         </div>
@@ -291,6 +287,7 @@ export default function Home() {
             </p>
             <a
               href={site.phoneHref}
+              data-call-where="call_price"
               className="mt-5 inline-flex items-center gap-2 self-start bg-brand-500 px-5 py-2.5 font-mono text-sm font-semibold text-white transition-colors hover:bg-brand-600"
             >
               {site.phone}

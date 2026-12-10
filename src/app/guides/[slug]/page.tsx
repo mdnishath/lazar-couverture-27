@@ -161,6 +161,7 @@ export default async function GuidePage({ params }: Props) {
               <div className="mt-5 flex flex-col gap-3">
                 <a
                   href={site.phoneHref}
+                  data-call-where="call_guide"
                   className="bg-brand-500 px-5 py-3 text-center font-display text-lg font-bold uppercase text-white transition-colors hover:bg-brand-400"
                 >
                   {site.phone}

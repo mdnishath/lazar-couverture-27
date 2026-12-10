@@ -27,7 +27,7 @@ npm run dev
 | `src/content/photos.ts` | **Genere** par `prepare-photos.py`. Seule source de photos du site. Ne pas editer a la main. |
 | `src/content/avis.ts` | Avis clients. Un avis n'est publie que si `verbatim: true`, c'est-a-dire si le texte exact a ete releve sur la fiche Google. |
 | `src/components/schema/` | Donnees structurees JSON-LD (RoofingContractor, Service, FAQPage, BreadcrumbList...). |
-| `src/app/actions/formulaire.ts` | Traitement des formulaires devis et contact. |
+| `src/components/LeadForm.tsx` | Formulaire de devis (widget du Leads CRM). |
 
 ## Photos et logo
 
@@ -41,16 +41,16 @@ metadonnees EXIF, puis regenere `src/content/photos.ts`.
 
 ## Formulaires
 
-Deux formulaires, un seul chemin d'envoi (`envoyerFormulaire`) :
+Un seul formulaire, le widget du **Leads CRM** (mdnishath.com, source « lazarcouverture27.com ») :
+`src/components/LeadForm.tsx` (emplacement + habillage) et `src/lib/site.ts` → `leads`
+(cle publique, version du script, liste des prestations). Il est pose dans le heros de l'accueil, sur
+/devis-gratuit, /contact et en bas des pages prestation, commune et intervention
+(`src/components/CtaForm.tsx`, commune et prestation transmises avec la demande).
 
-- **Resend** si `RESEND_API_KEY` est defini — envoi depuis le domaine, meilleure
-  delivrabilite, mais exige un domaine verifie par DNS.
-- **Web3Forms** sinon. Son plan gratuit refuse les requetes serveur : l'action
-  valide et met en forme, puis le navigateur poste lui-meme. Le destinataire est
-  celui auquel la cle est rattachee — l'API n'a pas de parametre `to`. Pour
-  toucher plusieurs boites, declarer une cle par adresse, separees par une virgule.
-
-Variables a saisir chez l'hebergeur : voir `.env.example`.
+Chaque demande arrive dans le CRM, qui gere les notifications (e-mail, Telegram) et l'attribution.
+Le script compte aussi les pages vues et les clics sur le numero (`data-call-where` sur chaque lien
+`tel:`), sans cookie. Si le script ne charge pas, le numero s'affiche a la place du formulaire.
+Aucune variable d'environnement n'est necessaire. `version` suit `LEADS_JS_VERSION` du CRM.
 
 ## A completer par l'entreprise
 

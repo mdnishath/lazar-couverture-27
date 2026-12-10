@@ -12,6 +12,7 @@ export function StickyCallBar() {
     <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-ink-700 bg-ink-900/95 backdrop-blur lg:hidden">
       <a
         href={site.phoneHref}
+        data-call-where="call_bar"
         className="flex items-center justify-center gap-2 bg-brand-500 py-4 font-display text-lg font-bold uppercase text-white"
       >
         <PhoneIcon className="h-5 w-5" />

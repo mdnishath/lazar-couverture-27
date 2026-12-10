@@ -89,7 +89,8 @@ export default function AProposPage() {
                   {site.address.postalCode} {site.address.city}
                 </p>
                 <p>
-                  <a href={site.phoneHref} className="font-mono text-brand-300 hover:text-brand-200">
+                  <a href={site.phoneHref}
+ data-call-where="call_about" className="font-mono text-brand-300 hover:text-brand-200">
                     {site.phone}
                   </a>
                 </p>

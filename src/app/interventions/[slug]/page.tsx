@@ -24,6 +24,7 @@ import {
   ArrowIcon,
   StarIcon,
 } from "@/components/ui";
+import { CtaForm } from "@/components/CtaForm";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -95,7 +96,7 @@ export default async function ComboPage({ params }: Props) {
               {c.h1}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-300">{c.lead}</p>
-            <CtaPair className="mt-8" />
+            <CtaPair className="mt-8" quoteHref="#devis" />
             <RatingBadge className="mt-7" />
           </div>
           <div className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto">
@@ -334,18 +335,15 @@ export default async function ComboPage({ params }: Props) {
       </Section>
 
       {/* ---------- CTA ---------- */}
-      <Section className="border-t border-ink-800 bg-ink-900">
-        <div className="text-center">
-          <SectionTitle className="!mt-0">
-            {s.name} {v.nomAvec} : parlons-en
-          </SectionTitle>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-ink-300">
-            Nous nous déplaçons {v.nomAvec}, nous montons voir la toiture, et vous recevez un devis écrit
-            sous 24 h ouvrées. Le diagnostic est gratuit.
-          </p>
-          <CtaPair className="mt-8 justify-center" />
-        </div>
-      </Section>
+      <CtaForm
+        title={<>{s.name} {v.nomAvec} : parlons-en</>}
+        text={<>Nous nous déplaçons {v.nomAvec}, nous montons voir la toiture, et vous recevez un devis écrit
+            sous 24 h ouvrées. Le diagnostic est gratuit.</>}
+        service={c.service}
+        city={v.nom}
+        zip={v.cp}
+        where="call_intervention_cta"
+      />
     </>
   );
 }

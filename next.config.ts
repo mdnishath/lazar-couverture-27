@@ -48,6 +48,14 @@ const nextConfig: NextConfig = {
      * pages de leur normalisation — bien pire.
      */
     return [
+      // L'adresse technique de Vercel montrait une copie indexable du site, et
+      // le formulaire y serait refusé (domaine non autorisé dans le CRM).
+      {
+        source: "/:chemin*",
+        has: [{ type: "host", value: "lazar-couverture-27.vercel.app" }],
+        destination: "https://lazarcouverture27.com/:chemin*",
+        permanent: true,
+      },
       { source: "/zinguerie", destination: "/services/zinguerie", permanent: true },
       { source: "/renovation-de-toitures", destination: "/services/renovation-toiture", permanent: true },
       { source: "/reparation-deau-en-urgence", destination: "/services/fuite-toiture", permanent: true },

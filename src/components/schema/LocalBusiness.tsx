@@ -1,7 +1,6 @@
 import { site } from "@/lib/site";
 import { services } from "@/content/services";
 import { villes } from "@/content/villes";
-import { avisAccueil } from "@/content/avis";
 import { galerie } from "@/content/images";
 
 function jsonLd(data: unknown) {
@@ -86,13 +85,10 @@ export function LocalBusinessSchema() {
       closes: h.closes,
     })),
     areaServed: villes.map((v) => commune(v.nom, v.cp)),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.rating.value,
-      reviewCount: site.rating.count,
-      bestRating: "5",
-      worstRating: "1",
-    },
+    // Pas d'AggregateRating ni de Review : la note et les avis viennent de la
+    // fiche Google. Les recopier en balisage enfreint les règles de Google sur
+    // les avis (notes reprises d'un autre site, avis « auto-attribués » d'une
+    // entreprise locale). Ils restent affichés sur la page, avec le lien.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Travaux de couverture",
@@ -105,20 +101,6 @@ export function LocalBusinessSchema() {
         },
       })),
     },
-    // Avis individuels : Google exige qu'ils soient affichés sur la page,
-    // recopiés mot pour mot, et signés du nom de leur auteur. C'est le cas.
-    review: avisAccueil.map((a) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: a.auteur },
-      datePublished: a.date,
-      reviewBody: a.texte,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: String(a.note),
-        bestRating: "5",
-        worstRating: "1",
-      },
-    })),
     sameAs: [site.social.google],
   };
 

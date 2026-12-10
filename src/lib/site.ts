@@ -62,6 +62,33 @@ export const site = {
   },
 } as const;
 
+/**
+ * Formulaire de devis = widget du Leads CRM (mdnishath.com, source n° 6
+ * « lazarcouverture27.com »). Chaque demande arrive dans le CRM avec la page,
+ * le service choisi et la provenance de la visite. `version` = LEADS_JS_VERSION
+ * du CRM (le cache Cloudflare de leads.js dure 4 h : la monter avec lui).
+ */
+export const leads = {
+  api: "https://mdnishath.com",
+  key: "ls_l9fxg6zt5x998s",
+  version: 20,
+  services: [
+    "Réparation de toiture",
+    "Fuite de toiture",
+    "Rénovation de toiture",
+    "Démoussage / nettoyage de toiture",
+    "Traitement hydrofuge",
+    "Zinguerie et gouttières",
+    "Fenêtre de toit (Velux)",
+    "Isolation de toiture ou des combles",
+    "Charpente",
+    "Faîtage",
+    "Étanchéité toit terrasse",
+    "Diagnostic de toiture",
+    "Autre demande",
+  ],
+} as const;
+
 export const NAV = [
   { href: "/", label: "Accueil" },
   { href: "/services", label: "Services" },
