@@ -48,6 +48,16 @@ const nextConfig: NextConfig = {
         source: "/photos/:chemin*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // Images de partage (recadrages regenerables sous le meme nom avec
+        // scripts/og-images.mjs) et logo : 30 jours, pas `immutable`.
+        source: "/og/:chemin*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
+      {
+        source: "/:fichier(og\\.jpg|logo\\.png)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
     ];
   },
 
