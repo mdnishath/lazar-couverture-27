@@ -143,7 +143,7 @@ export const guides: Guide[] = [
     slug: "ardoise-ou-tuile",
     titreCourt: "Ardoise ou tuile ?",
     h1: "Ardoise ou tuile : comment choisir dans l’Eure",
-    title: "Ardoise ou tuile : comment choisir dans l’Eure",
+    title: "Ardoise ou tuile dans l’Eure : les critères pour choisir",
     metaDescription:
       "Durée de vie, poids, pente minimale, entretien, réglementation locale : ce qui doit vraiment décider entre ardoise et tuile en Normandie.",
     datePublished: "2026-09-01",
@@ -446,4 +446,17 @@ export const guides: Guide[] = [
 ];
 
 export const guidesBySlug = new Map(guides.map((g) => [g.slug, g]));
+
+/** Guides qui traitent d'une prestation (champ `services` du guide). */
+export const guidesPourService = (slug: string) => guides.filter((g) => g.services.includes(slug));
+
+/**
+ * « Autres guides » d'un guide : les quatre suivants, en boucle. Avec
+ * `slice(0, 4)`, les trois derniers guides ne recevaient de lien d'aucun
+ * autre guide ; en boucle, chacun en reçoit quatre.
+ */
+export function guidesSuivants(slug: string, n = 4) {
+  const i = guides.findIndex((g) => g.slug === slug);
+  return Array.from({ length: Math.min(n, guides.length - 1) }, (_, k) => guides[(i + 1 + k) % guides.length]);
+}
 export const guideSlugs = guides.map((g) => g.slug);

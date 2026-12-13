@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { services, serviceSlugs, servicesBySlug } from "@/content/services";
 import { villes, villeSlugs } from "@/content/villes";
 import { combos } from "@/content/combos";
-import { guides } from "@/content/guides";
+import { guides, guidesPourService } from "@/content/guides";
 import { photoPrincipale, photoVille, galerie, photoHero } from "@/content/images";
 
 /**
@@ -15,6 +15,15 @@ import { photoPrincipale, photoVille, galerie, photoHero } from "@/content/image
  * A remonter quand le contenu change vraiment.
  */
 const REVISION = new Date("2026-09-05");
+
+/**
+ * Revision du 14 decembre 2026 : contenu ajoute sur l'accueil, contact, devis,
+ * realisations, a-propos, interventions, les pages commune (deroule d'une
+ * intervention) et les pages prestation (guides lies). Les autres gardent
+ * REVISION.
+ */
+const MAJ = new Date("2026-12-14");
+const MAJ_STATIQUES = new Set(["", "/devis-gratuit", "/interventions", "/realisations", "/a-propos", "/contact"]);
 
 const abs = (chemin: string) => `${site.url}${chemin}`;
 
@@ -46,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...statiques.map(({ p, pr, images }) => ({
       url: abs(p),
-      lastModified: REVISION,
+      lastModified: MAJ_STATIQUES.has(p) ? MAJ : REVISION,
       changeFrequency: "monthly" as const,
       priority: pr,
       images,
@@ -56,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const s = servicesBySlug.get(slug);
       return {
         url: abs(`/services/${slug}`),
-        lastModified: REVISION,
+        lastModified: guidesPourService(slug).length ? MAJ : REVISION,
         changeFrequency: "monthly" as const,
         priority: 0.8,
         images: s ? img(photoPrincipale(s.photoDir).src) : [],
@@ -65,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     ...villeSlugs.map((slug) => ({
       url: abs(`/couvreur/${slug}`),
-      lastModified: REVISION,
+      lastModified: MAJ,
       changeFrequency: "monthly" as const,
       // La commune d'implantation pese plus que les communes limitrophes.
       priority: villes.find((v) => v.slug === slug)?.distanceKm === 0 ? 0.9 : 0.7,

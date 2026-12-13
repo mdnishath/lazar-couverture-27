@@ -149,7 +149,18 @@ export function PhotoBlock({
 
   const contenu = (
     <>
-      <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      {/* Dimensions réelles plutôt que `fill` : l'image garde width/height dans le
+          HTML (signal anti-CLS lu par les audits), et le cadre parent à ratio
+          fixe la recadre exactement comme avant. */}
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        sizes={sizes}
+        priority={priority}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent p-4">
         <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-200">{label}</span>
       </figcaption>
@@ -187,7 +198,16 @@ export function PhotoBlock({
 /* ---------------- Grille ---------------- */
 
 /** Grille de photos — page Réalisations et blocs « nos chantiers ». */
-export function PhotoGrid({ photos, className = "" }: { photos: Photo[]; className?: string }) {
+export function PhotoGrid({
+  photos,
+  className = "",
+  legendes = false,
+}: {
+  photos: Photo[];
+  className?: string;
+  /** Affiche le titre et la légende de chaque photo sous la vignette (page Réalisations). */
+  legendes?: boolean;
+}) {
   const [index, setIndex] = useState<number | null>(null);
   const fermer = useCallback(() => setIndex(null), []);
   const naviguer = useCallback((i: number) => setIndex(i), []);
@@ -197,26 +217,39 @@ export function PhotoGrid({ photos, className = "" }: { photos: Photo[]; classNa
   return (
     <>
       <div className={`grid gap-px bg-ink-800 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
-        {photos.map((p, i) => (
+        {photos.map((p, i) => {
+          const vignette = (
           <button
             key={p.src}
             type="button"
             onClick={() => setIndex(i)}
             aria-label={`Agrandir : ${p.alt}`}
-            className="group relative aspect-[4/3] cursor-zoom-in overflow-hidden bg-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+            className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
           >
             <Image
               src={p.src}
               alt={p.alt}
-              fill
+              width={p.width}
+              height={p.height}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-ink-950/70 text-ink-100 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
               <LoupeIcon />
             </span>
           </button>
-        ))}
+          );
+          if (!legendes) return vignette;
+          return (
+            <figure key={p.src} className="bg-ink-950">
+              {vignette}
+              <figcaption className="p-5">
+                <p className="font-display text-lg font-bold uppercase leading-tight text-ink-100">{p.titre}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-400">{p.legende}</p>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
 
       {index !== null && (

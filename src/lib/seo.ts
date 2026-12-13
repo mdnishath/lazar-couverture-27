@@ -25,6 +25,23 @@ export type MetaOptions = {
   noindex?: boolean;
 };
 
+/**
+ * Largeur minimale d'une photo pour en tirer une image de partage 1200 x 630
+ * sans l'agrandir (meme seuil que scripts/og-images.mjs, qui ecrit les
+ * recadrages dans public/og/). Les photos verticales servies telles quelles
+ * etaient recadrees au hasard par Facebook et WhatsApp.
+ */
+const OG_MIN_LARGEUR = 1170;
+
+function imagePartage(image?: Photo) {
+  if (image && image.width >= OG_MIN_LARGEUR) {
+    const nom = image.src.split("/").pop();
+    return { url: `/og/${nom}`, width: 1200, height: 630, alt: image.alt };
+  }
+  // Photo trop etroite ou absente : visuel de marque (chantier + logo).
+  return { url: "/og.jpg", width: 1200, height: 630, alt: `${site.name}, ${site.tagline}` };
+}
+
 export function pageMeta({
   title,
   description,
@@ -35,14 +52,7 @@ export function pageMeta({
   noindex = false,
 }: MetaOptions): Metadata {
   const url = `${site.url}${path === "/" ? "" : path}`;
-  const img = image
-    ? { url: image.src, width: image.width, height: image.height, alt: image.alt }
-    : {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${site.name}, ${site.tagline}`,
-      };
+  const img = imagePartage(image);
 
   return {
     // `absolute` : les titres portent deja la marque quand elle sert. Le

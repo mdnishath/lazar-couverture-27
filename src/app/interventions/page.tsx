@@ -106,9 +106,18 @@ export default function InterventionsHub() {
                       <td key={v} className="border-b border-ink-800 px-2 py-2">
                         <Link
                           href={`/interventions/${s}-${v}`}
-                          className="flex items-center justify-between gap-2 px-2 py-2.5 font-mono text-[11px] uppercase tracking-wider text-brand-400 transition-colors hover:bg-ink-900 hover:text-brand-300"
+                          className="relative flex items-center justify-between gap-2 px-2 py-2.5 font-mono text-[11px] uppercase tracking-wider text-brand-400 transition-colors hover:bg-ink-900 hover:text-brand-300"
                         >
-                          Voir <ArrowIcon className="h-3 w-3" />
+                          {/* Texte complet pour les lecteurs d'écran et les moteurs :
+                              « Voir » seul ne dit pas où mène le lien. */}
+                          <span>
+                            Voir
+                            <span className="sr-only">
+                              {" "}
+                              {svc?.name} {villesBySlug.get(v)?.nomAvec}
+                            </span>
+                          </span>
+                          <ArrowIcon className="h-3 w-3" />
                         </Link>
                       </td>
                     ))}
@@ -117,6 +126,30 @@ export default function InterventionsHub() {
               })}
             </tbody>
           </table>
+        </div>
+
+        <h2 className="mt-14 font-display text-3xl font-bold uppercase sm:text-4xl">
+          Les {villes.length} communes détaillées
+        </h2>
+        <div className="mt-8 grid border-l border-t border-ink-800 sm:grid-cols-2 lg:grid-cols-3">
+          {villes.map((v) => {
+            const w = villesBySlug.get(v);
+            if (!w) return null;
+            return (
+              <div key={v} className="border-b border-r border-ink-800 p-6">
+                <h3 className="font-display text-xl font-bold uppercase">
+                  <Link href={`/couvreur/${v}`} className="transition-colors hover:text-brand-300">
+                    Couvreur {w.nomAvec}
+                  </Link>
+                  <span className="ml-2 font-mono text-xs font-normal text-ink-500">{w.cp}</span>
+                </h3>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-ink-500">
+                  À {w.distanceKm} km des Andelys
+                </p>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-400">{w.intro}</p>
+              </div>
+            );
+          })}
         </div>
 
         <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-ink-400">

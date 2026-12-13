@@ -5,8 +5,18 @@ import { pageMeta } from "@/lib/seo";
 
 import { site } from "@/lib/site";
 import { BreadcrumbSchema, ListeSchema } from "@/components/schema/LocalBusiness";
-import { Section, Eyebrow, Lead, Breadcrumb, PhoneIcon, FileIcon, RatingBadge, CheckIcon } from "@/components/ui";
+import { Section, SectionTitle, Eyebrow, Lead, Breadcrumb, PhoneIcon, FileIcon, RatingBadge, CheckIcon, Faq } from "@/components/ui";
 import { LeadForm } from "@/components/LeadForm";
+import { villes } from "@/content/villes";
+import { faq as faqAccueil } from "@/content/accueil";
+
+/** Les questions qu'on pose avant d'appeler : zone, urgence, délai, prix du devis. */
+const QUESTIONS = [
+  "Dans quelles communes intervenez-vous ?",
+  "Intervenez-vous en urgence en cas de fuite ?",
+  "Sous quel délai répondez-vous à une demande de devis ?",
+  "Le devis est-il vraiment gratuit ?",
+];
 
 export const metadata: Metadata = pageMeta({
   title: "Contact — Couvreur aux Andelys (27700) | Lazar Couverture 27",
@@ -83,6 +93,14 @@ export default function ContactPage() {
                     <br />
                     {site.address.postalCode} {site.address.city}
                   </address>
+                  <a
+                    href={site.social.google}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block text-sm text-brand-400 underline decoration-ink-700 underline-offset-2 hover:text-brand-300"
+                  >
+                    Itinéraire et fiche Google Maps
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -126,6 +144,69 @@ export default function ContactPage() {
             <LeadForm title="Écrivez-nous" />
           </div>
         </div>
+      </Section>
+
+      {/* ---------- Après le message ---------- */}
+      <Section className="border-t border-ink-800 bg-ink-900">
+        <Eyebrow>Et ensuite ?</Eyebrow>
+        <SectionTitle>Ce qui se passe après votre message</SectionTitle>
+        <ol className="mt-10 grid border-l border-t border-ink-800 sm:grid-cols-3">
+          {[
+            {
+              n: "01",
+              titre: "Nous vous rappelons",
+              texte:
+                "Sous 24 heures ouvrées, au numéro indiqué. Si nous sommes sur un toit au moment de votre appel, nous rappelons dans la journée.",
+            },
+            {
+              n: "02",
+              titre: "Nous passons voir",
+              texte:
+                "Un créneau de visite convenu ensemble. Le déplacement et le diagnostic sont gratuits dans notre zone d'intervention.",
+            },
+            {
+              n: "03",
+              titre: "Vous recevez un devis écrit",
+              texte:
+                "Poste par poste, avec les matériaux nommés, sous 24 heures ouvrées après la visite. Rien ne démarre sans votre accord.",
+            },
+          ].map((e) => (
+            <li key={e.n} className="border-b border-r border-ink-800 bg-ink-950 p-7">
+              <span className="font-display text-4xl font-extrabold leading-none text-brand-400/70">{e.n}</span>
+              <h3 className="mt-4 font-display text-xl font-bold uppercase">{e.titre}</h3>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-ink-400">{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ---------- Zone ---------- */}
+      <Section>
+        <Eyebrow>Zone d&apos;intervention</Eyebrow>
+        <SectionTitle>Où nous intervenons</SectionTitle>
+        <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink-300">
+          Depuis {site.address.city}, nous couvrons la vallée de la Seine, la vallée de l&apos;Andelle et le
+          Vexin normand. Chaque commune a sa page, avec le bâti que nous y rencontrons.
+        </p>
+        <ul className="mt-7 flex flex-wrap gap-2">
+          {villes.map((v) => (
+            <li key={v.slug}>
+              <Link
+                href={`/couvreur/${v.slug}`}
+                className="inline-block border border-ink-700 px-3.5 py-2 font-mono text-xs text-ink-300 transition-colors hover:border-brand-400 hover:text-brand-300"
+              >
+                Couvreur {v.nomAvec} ({v.cp})
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* ---------- FAQ ---------- */}
+      <Section className="border-t border-ink-800">
+        <Eyebrow>Avant d&apos;appeler</Eyebrow>
+        <SectionTitle>Les questions qu&apos;on nous pose</SectionTitle>
+        <Faq items={faqAccueil.filter((f) => QUESTIONS.includes(f.q))} />
       </Section>
     </>
   );

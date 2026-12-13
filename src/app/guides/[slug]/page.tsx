@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { site } from "@/lib/site";
-import { guidesBySlug, guideSlugs, guides } from "@/content/guides";
+import { guidesBySlug, guideSlugs, guidesSuivants } from "@/content/guides";
 import { servicesBySlug } from "@/content/services";
 import { getPhotoSet, photoPrincipale } from "@/content/images";
 import { pageMeta } from "@/lib/seo";
@@ -51,7 +51,7 @@ export default async function GuidePage({ params }: Props) {
   const lies = g.services
     .map((s) => servicesBySlug.get(s))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const autres = guides.filter((x) => x.slug !== g.slug).slice(0, 4);
+  const autres = guidesSuivants(g.slug);
   const illustration = lies[0] ? getPhotoSet(lies[0].photoDir).files[0] ?? null : null;
 
   const trail = [

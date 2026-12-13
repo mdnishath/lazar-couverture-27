@@ -221,7 +221,7 @@ export const services: Service[] = [
     slug: "isolation-toiture",
     name: "Isolation de toiture",
     h1: "Isolation de toiture aux Andelys et dans l'Eure",
-    title: "Isolation de toiture aux Andelys et dans l'Eure",
+    title: "Isolation de toiture aux Andelys — Extérieur ou rampants",
     metaDescription:
       "Isolation de toiture aux Andelys et dans l'Eure : par l'extérieur lors d'une réfection, ou par l'intérieur sous rampants. Devis gratuit.",
     keyword: "isolation toiture Eure",
@@ -277,7 +277,7 @@ export const services: Service[] = [
     slug: "isolation-combles",
     name: "Isolation des combles",
     h1: "Isolation des combles aux Andelys et dans l'Eure",
-    title: "Isolation des combles aux Andelys et dans l'Eure",
+    title: "Isolation des combles aux Andelys — Perdus ou aménagés",
     metaDescription:
       "Isolation des combles aux Andelys et dans l'Eure : laine de verre ou de roche, combles perdus ou aménagés. Diagnostic et devis gratuits.",
     keyword: "isolation des combles Eure",

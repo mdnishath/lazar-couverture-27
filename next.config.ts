@@ -2,7 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Aucune photo du site ne dépasse 1200 px de large : les largeurs 1920,
+    // 2048 et 3840 par défaut renvoyaient la même image et alourdissaient
+    // chaque srcset (24 images sur l'accueil).
+    deviceSizes: [640, 750, 828, 1080, 1200],
+  },
 
   /**
    * Migration depuis l'ancien site WordPress.
@@ -23,6 +29,14 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            // Politique volontairement minimale : rien sur script-src/style-src,
+            // pour ne casser ni l'hydratation Next (scripts en ligne), ni le
+            // widget du CRM (mdnishath.com), ni les polices. Elle ferme
+            // l'intégration en iframe, les plugins et la balise <base>.
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+          },
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",

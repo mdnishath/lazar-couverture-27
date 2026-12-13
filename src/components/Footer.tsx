@@ -20,9 +20,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
               Services
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {services.slice(0, 9).map((s) => (
                 <li key={s.slug}>
@@ -43,9 +43,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
               Zone d&apos;intervention
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {villes.slice(0, 9).map((v) => (
                 <li key={v.slug}>
@@ -77,14 +77,24 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
               Contact
-            </h3>
+            </h2>
             <address className="mt-4 space-y-3 not-italic text-sm text-ink-300">
               <p>
                 {site.address.street}
                 <br />
                 {site.address.postalCode} {site.address.city}
+                <br />
+                {/* Fiche Google de l'entreprise (lien relevé sur la fiche). */}
+                <a
+                  href={site.social.google}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-block text-ink-400 underline decoration-ink-700 underline-offset-2 transition-colors hover:text-brand-300"
+                >
+                  Voir sur Google Maps
+                </a>
               </p>
               <p>
                 <a
@@ -125,6 +135,9 @@ export function Footer() {
             </span>
           </p>
           <nav className="flex gap-5" aria-label="Liens légaux">
+            <Link href="/a-propos" className="hover:text-brand-300">
+              À propos
+            </Link>
             <Link href="/mentions-legales" className="hover:text-brand-300">
               Mentions légales
             </Link>

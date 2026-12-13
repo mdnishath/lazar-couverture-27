@@ -4,8 +4,19 @@ import { pageMeta } from "@/lib/seo";
 
 import { site } from "@/lib/site";
 import { BreadcrumbSchema, ListeSchema } from "@/components/schema/LocalBusiness";
-import { Section, Eyebrow, Lead, Breadcrumb, CheckIcon, PhoneIcon, RatingBadge } from "@/components/ui";
+import Link from "next/link";
+import { Section, SectionTitle, Eyebrow, Lead, Breadcrumb, CheckIcon, PhoneIcon, RatingBadge, Faq } from "@/components/ui";
 import { LeadForm } from "@/components/LeadForm";
+import { demarche, faq as faqAccueil } from "@/content/accueil";
+import { villes } from "@/content/villes";
+
+/** Ce qu'on demande avant de lancer un devis : gratuité, délai, réparer ou refaire, autorisations. */
+const QUESTIONS = [
+  "Le devis est-il vraiment gratuit ?",
+  "Sous quel délai répondez-vous à une demande de devis ?",
+  "Faut-il refaire toute la toiture ou une réparation suffit-elle ?",
+  "Faut-il une autorisation pour des travaux de toiture ?",
+];
 
 export const metadata: Metadata = pageMeta({
   title: "Devis couvreur gratuit aux Andelys et dans l'Eure",
@@ -80,6 +91,35 @@ export default function DevisPage() {
             <RatingBadge className="mt-8" />
           </div>
         </div>
+      </Section>
+
+      {/* ---------- Déroulé ---------- */}
+      <Section className="border-t border-ink-800 bg-ink-900">
+        <Eyebrow>Après votre demande</Eyebrow>
+        <SectionTitle>Comment se passe votre devis</SectionTitle>
+        <ol className="mt-10 grid border-l border-t border-ink-800 sm:grid-cols-2 lg:grid-cols-4">
+          {demarche.map((e) => (
+            <li key={e.n} className="border-b border-r border-ink-800 bg-ink-950 p-7">
+              <span className="font-display text-4xl font-extrabold leading-none text-brand-400/70">{e.n}</span>
+              <h3 className="mt-4 font-display text-xl font-bold uppercase">{e.titre}</h3>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-ink-400">{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-ink-400">
+          Le déplacement et le diagnostic sont gratuits partout dans notre{" "}
+          <Link href="/zone-intervention" className="text-brand-400 hover:text-brand-300">
+            zone d&apos;intervention
+          </Link>
+          {" "}: Les Andelys et {villes.length - 1} communes autour, jusqu&apos;à Rouen et Évreux.
+        </p>
+      </Section>
+
+      {/* ---------- FAQ ---------- */}
+      <Section>
+        <Eyebrow>Questions fréquentes</Eyebrow>
+        <SectionTitle>Avant de demander un devis</SectionTitle>
+        <Faq items={faqAccueil.filter((f) => QUESTIONS.includes(f.q))} />
       </Section>
     </>
   );

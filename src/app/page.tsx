@@ -313,6 +313,12 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <Link
+              href="/a-propos"
+              className="mt-9 inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-wider text-brand-400 transition-colors hover:text-brand-300"
+            >
+              Qui sommes-nous : l&apos;entreprise et son dirigeant <ArrowIcon />
+            </Link>
           </div>
           <PhotoBlock
             label={photoPourService("zinguerie")!.titre}
@@ -345,10 +351,11 @@ export default function Home() {
                 <Image
                   src={ph.src}
                   alt={ph.alt}
-                  fill
+                  width={ph.width}
+                  height={ph.height}
                   loading="lazy"
                   sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <figcaption className="mt-3">
@@ -368,10 +375,11 @@ export default function Home() {
             <Image
               src={photoBande.src}
               alt={photoBande.alt}
-              fill
+              width={photoBande.width}
+              height={photoBande.height}
               loading="lazy"
               sizes="100vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
           <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-400">

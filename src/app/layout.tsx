@@ -28,6 +28,9 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
   variable: "--font-mono-loaded",
   display: "swap",
+  // Petites étiquettes uniquement, jamais au-dessus de la ligne de flottaison
+  // en grand : trois préchargements de moins dans le <head>.
+  preload: false,
 });
 
 export const metadata: Metadata = {

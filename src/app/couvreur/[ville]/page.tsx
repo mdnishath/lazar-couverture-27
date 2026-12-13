@@ -8,6 +8,7 @@ import { services, p1Services, servicesBySlug } from "@/content/services";
 import { photoVille } from "@/content/images";
 import { pageMeta } from "@/lib/seo";
 import { combosParVille } from "@/content/combos";
+import { demarche } from "@/content/accueil";
 import { FaqSchema, BreadcrumbSchema, VilleSchema } from "@/components/schema/LocalBusiness";
 import {
   Section,
@@ -165,12 +166,26 @@ export default async function VillePage({ params }: Props) {
                   <h3 className="font-display text-xl font-bold uppercase transition-colors group-hover:text-brand-300">
                     {s.name}
                   </h3>
-                  <span className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-brand-400">
+                  <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-ink-400">{s.lead}</p>
+                  <span className="mt-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-brand-400">
                     Découvrir <ArrowIcon className="h-3 w-3" />
                   </span>
                 </Link>
               ))}
             </div>
+            <p className="mt-6 text-[15px] leading-relaxed text-ink-400">
+              Également {v.nomAvec} :{" "}
+              {services
+                .filter((s) => s.priority !== 1)
+                .map((s, i, liste) => (
+                  <span key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="text-ink-300 underline decoration-ink-700 underline-offset-2 transition-colors hover:text-brand-300">
+                      {s.name.charAt(0).toLowerCase() + s.name.slice(1)}
+                    </Link>
+                    {i < liste.length - 1 ? ", " : "."}
+                  </span>
+                ))}
+            </p>
             <p className="mt-5">
               <Link
                 href="/services"
@@ -179,6 +194,28 @@ export default async function VillePage({ params }: Props) {
                 Voir les {services.length} prestations <ArrowIcon />
               </Link>
             </p>
+
+            <h2 className="mt-12 font-display text-3xl font-bold uppercase">
+              Une intervention {v.nomAvec}, étape par étape
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-300">
+              {v.distanceKm === 0
+                ? `Nous sommes installés ${v.nomAvec}.`
+                : `${v.nom} est à environ ${v.distanceKm} km de notre siège des Andelys.`}{" "}
+              Le déplacement, le diagnostic et le devis sont gratuits. Ensuite, c&apos;est toujours la même
+              méthode :
+            </p>
+            <ol className="mt-6 space-y-5 border-l-2 border-brand-500/60 pl-6">
+              {demarche.map((e) => (
+                <li key={e.n}>
+                  <h3 className="font-display text-lg font-bold uppercase">
+                    <span className="mr-2 text-brand-400/80">{e.n}</span>
+                    {e.titre}
+                  </h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-400">{e.texte}</p>
+                </li>
+              ))}
+            </ol>
 
             {combos.length > 0 && (
               <>

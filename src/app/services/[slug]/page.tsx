@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { servicesBySlug, serviceSlugs } from "@/content/services";
 import { villes, villesBySlug } from "@/content/villes";
 import { combosParService } from "@/content/combos";
+import { guidesPourService } from "@/content/guides";
 import { avisPourService } from "@/content/avis";
 import { getPhotoSet, galerie, photoPrincipale } from "@/content/images";
 import { pageMeta } from "@/lib/seo";
@@ -62,6 +63,7 @@ export default async function ServicePage({ params }: Props) {
   ].slice(0, 3);
   const reviews = avisPourService(s.slug);
   const combos = combosParService(s.slug);
+  const guidesLies = guidesPourService(s.slug);
 
   const trail = [
     { name: "Accueil", href: "/" },
@@ -259,6 +261,26 @@ export default async function ServicePage({ params }: Props) {
                         className="inline-flex items-center gap-2 font-display text-lg font-semibold uppercase text-ink-200 transition-colors hover:text-brand-300"
                       >
                         {r.name} <ArrowIcon className="h-3.5 w-3.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {guidesLies.length > 0 && (
+              <div className="mt-6 border border-ink-800 p-6">
+                <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-400">
+                  Guides pour bien choisir
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {guidesLies.map((g) => (
+                    <li key={g.slug}>
+                      <Link
+                        href={`/guides/${g.slug}`}
+                        className="text-[15px] leading-snug text-ink-300 transition-colors hover:text-brand-300"
+                      >
+                        {g.title}
                       </Link>
                     </li>
                   ))}
